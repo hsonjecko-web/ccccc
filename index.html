@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>تطبيق إسلامي - الحساب</title>
+  
+  <style>
+    /* ==================== إعادة تعيين أساسية ==================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    /* ==================== المتغيرات للألوان ==================== */
+    :root {
+      --deep-blue: #0A3D91;
+      --vibrant-blue: #1E6BFF;
+      --vibrant-hover: #155ce6;
+      --soft-grey: #F2F4F7;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --font-arabic: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+      --transition: all 0.3s ease;
+    }
+    
+    /* ==================== الأنماط الأساسية ==================== */
+    html { scroll-behavior: smooth; }
+    
+    body {
+      min-height: 100dvh;
+      font-family: var(--font-arabic);
+      background: linear-gradient(180deg, var(--deep-blue) 0%, #0d47a1 100%);
+      color: var(--text-primary);
+      transition: var(--transition);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    
+    /* ==================== حاوية التطبيق ==================== */
+    .app-container {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 28rem;
+      margin: 0 auto;
+      min-height: 100dvh;
+      background: transparent;
+    }
+    
+    /* ==================== الهيدر العلوي ==================== */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 50;
+    }
+    
+    .back-btn {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: white;
+      transition: var(--transition);
+    }
+    .back-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .back-btn:active { transform: scale(0.95); }
+    
+    .header-spacer { width: 2.5rem; }
+    
+    /* ==================== الشعار العائم ==================== */
+    .floating-badge {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: -3.5rem;
+      z-index: 20;
+    }
+    
+    .badge-outer {
+      width: 5.5rem;
+      height: 5.5rem;
+      padding: 0.25rem;
+      background: white;
+      border-radius: 9999px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+    }
+    
+    .badge-inner {
+      width: 100%;
+      height: 100%;
+      background: var(--deep-blue);
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .badge-icon {
+      width: 2rem;
+      height: 2rem;
+      color: white;
+    }
+    
+    /* ==================== البطاقة الرئيسية ==================== */
+    .main-card {
+      background: rgb(247, 245, 245);
+      width: 100%;
+      height: 50%;
+      border-top-left-radius: 5.5rem;
+      border-top-right-radius: 5.5rem;
+      padding: 4rem 1.5rem 2rem;
+      /* display: flex; */
+      flex-direction: column;
+      flex-grow: 1;
+      min-height: 0;
+    }
+    
+    .form-header {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+    
+    .form-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+    
+    .form-subtitle {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+    
+    /* ==================== حقول الإدخال ==================== */
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+    
+    .form-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.375rem;
+      padding-right: 0.25rem;
+    }
+    
+    .form-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 0.25rem;
+      margin-bottom: 0.25rem;
+    }
+    
+    .forgot-link {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--vibrant-blue);
+      text-decoration: none;
+    }
+    .forgot-link:hover { text-decoration: underline; }
+    
+    .input-wrapper {
+      position: relative;
+    }
+    
+    .form-input, .form-select {
+      width: 100%;
+      height: 3.5rem;
+      background: var(--soft-grey);
+      border: none;
+      border-radius: 1rem;
+      padding: 0.75rem 1rem 0.75rem 2.75rem;
+      font-size: 0.875rem;
+      color: var(--text-primary);
+      transition: var(--transition);
+      appearance: none;
+    }
+    .form-input::placeholder { color: var(--text-muted); }
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      background: white;
+      box-shadow: 0 0 0 2px rgba(30, 107, 255, 0.2);
+    }
+    
+    .input-icon {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      width: 1.25rem;
+      height: 1.25rem;
+      transition: var(--transition);
+    }
+    .input-wrapper:focus-within .input-icon { color: var(--vibrant-blue); }
+    
+    .toggle-password {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      cursor: pointer;
+      width: 1.25rem;
+      height: 1.25rem;
+      transition: var(--transition);
+      background: none;
+      border: none;
+      padding: 0;
+    }
+    .toggle-password:hover { color: var(--text-secondary); }
+    
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    
+    /* ==================== زر الإرسال ==================== */
+    .submit-btn {
+      width: 100%;
+      height: 3.5rem;
+      background: var(--vibrant-blue);
+      color: white;
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 1rem;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 10px 25px -5px rgba(30, 107, 255, 0.3);
+      transition: var(--transition);
+      margin-top: 0.5rem;
+    }
+    .submit-btn:hover { background: var(--vibrant-hover); }
+    .submit-btn:active { transform: scale(0.98); }
+    
+    /* ==================== روابط التبديل ==================== */
+    .form-footer {
+      text-align: center;
+      margin-top: auto;
+      padding-top: 2rem;
+    }
+    
+    .switch-text {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+    
+    .switch-link {
+      color: var(--vibrant-blue);
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .switch-link:hover { text-decoration: underline; }
+    
+    .terms-text {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-top: 1rem;
+      padding: 0 1rem;
+    }
+    .terms-text a {
+      color: var(--vibrant-blue);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .terms-text a:hover { text-decoration: underline; }
+    
+    /* ==================== إخفاء/إظهار النماذج ==================== */
+    .form-wrapper {
+      position: relative;
+      width: 100%;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .auth-form {
+      width: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s 0.3s;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+    
+    .auth-form.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .auth-form:not(.active) {
+      display: none;
+    }
+    
+    /* ==================== أيقونات SVG مدمجة ==================== */
+    .icon {
+      width: 1.25rem;
+      height: 1.25rem;
+      display: inline-block;
+      vertical-align: middle;
+      fill: currentColor;
+    }
+    
+    /* ==================== استجابة للشاشات ==================== */
+    @media (max-width: 480px) {
+      .app-container {
+        max-width: 100%;
+      }
+      .main-card {
+        border-radius: 1.5rem 1.5rem 0 0;
+        padding: 3.5rem 1rem 1.5rem;
+      }
+      .floating-badge {
+        top: -3rem;
+      }
+      .badge-outer {
+        width: 5rem;
+        height: 5rem;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    /* ==================== تحسينات التمرير ==================== */
+    ::-webkit-scrollbar {
+      width: 0;
+      background: transparent;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- الهيدر العلوي -->
+    <div class="top-bar">
+      <button class="back-btn" aria-label="العودة">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+        </svg>
+      </button>
+      <div class="header-spacer"></div>
+    </div>
+
+    <!-- البطاقة الرئيسية -->
+    <div class="main-card">
+      
+      <!-- الشعار العائم -->
+      <div class="floating-badge">
+        <div class="badge-outer">
+          <div class="badge-inner">
+            <svg class="badge-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C9.24 2 7 4.24 7 7v2H4c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h3v2c0 2.76 2.24 5 5 5s5-2.24 5-5v-2h3c1.1 0 2-.9 2-2v-2c0-1.1-.9-2-2-2h-3V7c0-2.76-2.24-5-5-5zm0 2c1.66 0 3 1.34 3 3v2H9V7c0-1.66 1.34-3 3-3zm0 14c-1.66 0-3-1.34-3-3v-2h6v2c0 1.66-1.34 3-3 3z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      
+      <!-- حاوية النماذج -->
+      <div class="form-wrapper">
+        
+        <!-- نموذج تسجيل الدخول -->
+        <form id="login-form" class="auth-form active" novalidate>
+          <div class="form-header">
+            <h1 class="form-title">مرحباً بك مجدداً</h1>
+            <p class="form-subtitle">الرجاء إدخال بياناتك للمتابعة</p>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="login-username">اسم المستخدم</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+              </svg>
+              <input class="form-input" id="login-username" placeholder="username123" type="text" required/>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <div class="form-row">
+              <label class="form-label" for="login-password">كلمة المرور</label>
+              <a class="forgot-link" href="#">نسيت كلمة المرور؟</a>
+            </div>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+              </svg>
+              <input class="form-input" id="login-password" placeholder="••••••••" type="password" required/>
+              <button type="button" class="toggle-password" onclick="togglePassword('login-password', this)" aria-label="إظهار كلمة المرور">
+                <svg viewBox="0 0 24 24" fill="currentColor" class="eye-open">
+                  <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                </svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" class="eye-closed" style="display:none">
+                  <path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          
+          <button class="submit-btn" type="submit">
+            <span>تسجيل الدخول</span>
+          </button>
+          
+          <div class="form-footer">
+            <div class="switch-text">
+              <span>ليس لديك حساب؟</span>
+              <span class="switch-link" onclick="switchForm('signup')">إنشاء حساب</span>
+            </div>
+          </div>
+        </form>
+        
+        <!-- نموذج إنشاء الحساب -->
+        <form id="signup-form" class="auth-form" novalidate>
+          <div class="form-header">
+            <h1 class="form-title">انضم إلينا</h1>
+            <p class="form-subtitle">قم بإنشاء حسابك الجديد بسهولة</p>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="signup-name">الاسم الكامل</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+              </svg>
+              <input class="form-input" id="signup-name" placeholder="أدخل اسمك الكامل" type="text" required/>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="signup-username">اسم المستخدم</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/>
+              </svg>
+              <input class="form-input" id="signup-username" placeholder="اسم المستخدم" type="text" required/>
+            </div>
+          </div>
+          
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="signup-birthdate">تاريخ الميلاد</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM9 10H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm-8 4H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z"/>
+                </svg>
+                <input class="form-input" id="signup-birthdate" placeholder="1990/01/01" type="text" style="padding-right:2.5rem"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="signup-country">البلد</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+                <select class="form-select" id="signup-country" required style="padding-right:2.5rem">
+                  <option value="">اختر البلد</option>
+                  <option value="sa">السعودية</option>
+                  <option value="eg">مصر</option>
+                  <option value="ae">الإمارات</option>
+                  <option value="kw">الكويت</option>
+                  <option value="qa">قطر</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="signup-phone">رقم الهاتف</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+              </svg>
+              <input class="form-input" id="signup-phone" placeholder="+966 5x xxx xxxx" type="tel" dir="ltr" style="text-align:right"/>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="signup-password">كلمة المرور</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+              </svg>
+              <input class="form-input" id="signup-password" placeholder="••••••••" type="password" required minlength="6"/>
+              <button type="button" class="toggle-password" onclick="togglePassword('signup-password', this)" aria-label="إظهار كلمة المرور">
+                <svg viewBox="0 0 24 24" fill="currentColor" class="eye-open">
+                  <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                </svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" class="eye-closed" style="display:none">
+                  <path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="signup-confirm">تأكيد كلمة المرور</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+              </svg>
+              <input class="form-input" id="signup-confirm" placeholder="••••••••" type="password" required/>
+              <button type="button" class="toggle-password" onclick="togglePassword('signup-confirm', this)" aria-label="إظهار كلمة المرور">
+                <svg viewBox="0 0 24 24" fill="currentColor" class="eye-open">
+                  <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                </svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" class="eye-closed" style="display:none">
+                  <path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          
+          <button class="submit-btn" type="submit">
+            <span>إنشاء الحساب</span>
+          </button>
+          
+          <div class="form-footer">
+            <p class="terms-text">
+              بإنشائك حساباً، أنت توافق على 
+              <a href="#">شروط الخدمة</a> و 
+              <a href="#">سياسة الخصوصية</a>
+            </p>
+            <div class="switch-text">
+              <span>لديك حساب بالفعل؟</span>
+              <span class="switch-link" onclick="switchForm('login')">تسجيل الدخول</span>
+            </div>
+          </div>
+        </form>
+        
+      </div>
+    </div>
+  </div>
+  
+  <!-- سكربتات التفاعل - تعمل بدون إنترنت -->
+  <script>
+    // تبديل بين نماذج الدخول والتسجيل
+    function switchForm(formType) {
+      const loginForm = document.getElementById('login-form');
+      const signupForm = document.getElementById('signup-form');
+      
+      if (formType === 'login') {
+        loginForm.classList.add('active');
+        signupForm.classList.remove('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        signupForm.classList.add('active');
+        loginForm.classList.remove('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+    
+    // إظهار/إخفاء كلمة المرور
+    function togglePassword(inputId, toggleBtn) {
+      const input = document.getElementById(inputId);
+      const eyeOpen = toggleBtn.querySelector('.eye-open');
+      const eyeClosed = toggleBtn.querySelector('.eye-closed');
+      
+      if (input.type === 'password') {
+        input.type = 'text';
+        eyeOpen.style.display = 'none';
+        eyeClosed.style.display = 'block';
+      } else {
+        input.type = 'password';
+        eyeOpen.style.display = 'block';
+        eyeClosed.style.display = 'none';
+      }
+    }
+    
+    // منع إرسال النموذج للتجربة
+    document.querySelectorAll('form').forEach(form => {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const isLogin = this.id === 'login-form';
+        
+        if (isLogin) {
+          // التحقق من اسم المستخدم وكلمة المرور
+          const username = document.getElementById('login-username').value;
+          const password = document.getElementById('login-password').value;
+          
+          // التحقق من البيانات
+          if (username === 'admin' && password === '123456') {
+            // توجيه إلى صفحة dashboard
+            window.location.href = 'dashboard.html';
+          } else {
+            // رسالة خطأ
+            alert('❌ اسم المستخدم أو كلمة المرور غير صحيحة!\n\nالبيانات الصحيحة:\n- اسم المستخدم: admin\n- كلمة المرور: 123456');
+          }
+        } else {
+          alert(isLogin ? '✅ تم تسجيل الدخول بنجاح!' : '✅ تم إنشاء الحساب بنجاح!');
+        }
+      });
+    });
+    
+    // دعم زر الرجوع
+    document.querySelector('.back-btn')?.addEventListener('click', function() {
+      if (window.history.length > 1) {
+        window.history.back();
+      }
+    });
+  </script>
+</body>
+</html>

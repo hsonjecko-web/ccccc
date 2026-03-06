@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html class="light" dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>تطبيق إسلامي - الصفحة الرئيسية</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@100..900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#1E40AF",
+            "brand-blue": "#3B82F6",
+            "brand-blue-dark": "#60A5FA",
+            "accent-yellow": "#FEF08A",
+            "accent-yellow-dark": "#FDE047",
+            "gold-accent": "#EAB308",
+            "gold-accent-dark": "#FBBF24",
+            "background-light": "#F8FAFC",
+            "background-dark": "#0F172A",
+            "card-dark": "#1E293B",
+          },
+          fontFamily: {
+            "display": ["Noto Kufi Arabic", "sans-serif"]
+          },
+        },
+      },
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .islamic-pattern {
+        background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l15 30-15 30-15-30z' fill='%233b82f6' fill-opacity='0.03'/%3E%3C/svg%3E");
+      }
+      .dark .islamic-pattern {
+        background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l15 30-15 30-15-30z' fill='%233b82f6' fill-opacity='0.05'/%3E%3C/svg%3E");
+      }
+      .animate-marquee {
+        display: inline-block;
+        padding-left: 100%;
+        animation: marquee 20s linear infinite;
+      }
+      @keyframes marquee {
+        0% { transform: translate(0, 0); }
+        100% { transform: translate(100%, 0); }
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    body {
+      min-height: max(884px, 100dvh);
+      font-family: 'Noto Kufi Arabic', sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased islamic-pattern">
+  <div class="relative flex h-auto min-h-screen w-full max-w-md mx-auto flex-col overflow-x-hidden border-x border-slate-200 dark:border-slate-800 shadow-2xl bg-white dark:bg-slate-900 transition-colors duration-300">
+    
+    <!-- الهيدر -->
+    <header class="flex items-center justify-between p-4 sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-blue-100 dark:border-slate-800 transition-colors duration-300">
+      <div class="flex items-center gap-3">
+        <div class="size-11 rounded-full border-2 border-brand-blue dark:border-brand-blue-dark p-0.5 overflow-hidden">
+          <img alt="User Profile" class="w-full h-full rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWcgfHq0AA4ibDJQQfbgdDiHSOeF3vGxuxqUawsUC6YGH_8kE4_ka5uWGk_YHrff7NKJLVEyqVpRcf5cu9CuNLe2SLzr32HsS7V78OD2WBleLfyecH4UXmyum5mk6EKuX-euJ72joY6sjJejGKahkzNJcyj2GHLiJYJ3eBNMElnJ1zEURsJl47Yj_aguUsiZ3eY8N97HpMAMprC8l9SDARlWInzk6xUjZPvaWlEY9kkgRF58h87Lcdf_1umZEMzFFTTFD1dd6r6eBV"/>
+        </div>
+        <div>
+          <p class="text-[10px] text-slate-500 dark:text-slate-400">السلام عليكم،</p>
+          <h2 class="text-sm font-bold text-brand-blue dark:text-brand-blue-dark">عمر الفاروق</h2>
+        </div>
+      </div>
+      <div class="flex items-center gap-1">
+        <!-- زر تبديل الوضع -->
+        <button id="theme-toggle" class="p-2 rounded-full hover:bg-blue-50 dark:hover:bg-slate-800 text-brand-blue dark:text-gold-accent-dark transition-colors duration-300" aria-label="تبديل الوضع">
+          <span id="theme-icon" class="material-symbols-outlined text-2xl">dark_mode</span>
+        </button>
+        <button class="p-2 rounded-full hover:bg-blue-50 dark:hover:bg-slate-800 text-brand-blue dark:text-brand-blue-dark relative transition-colors duration-300">
+          <span class="material-symbols-outlined text-2xl">notifications</span>
+          <span class="absolute top-2.5 right-2.5 size-2 bg-gold-accent dark:bg-gold-accent-dark rounded-full border border-white dark:border-slate-900"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 pb-28">
+      <!-- القسم المميز -->
+      <section class="mt-4 px-4 overflow-hidden">
+        <div class="flex gap-3 overflow-x-auto snap-x snap-mandatory">
+          <div class="snap-center shrink-0 w-full relative h-48 rounded-2xl overflow-hidden group border border-blue-100 dark:border-slate-700 shadow-sm transition-colors duration-300">
+            <img class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7TvtyHOjBMI3QMOpJNCyJXIrsSb8Wqy8YFxiV0P7O2FyhbDSInVQEOuEMCMA5cbmraMp66H3KgGyVMZK7VBwowdqZFTUjIx3DEwOCiOfFFw02hg6f3cvLQOpQd0kzpN_5C_sjUmJRteFMIH4J51D1McTk70YynKE82SaJ4zBHawr2VSXj0Bm5rqS1fQz3Q2U_XHA4C1r68p-ACZCBWctuwUbm_0iK0jgbHTz6WLs5xscEv4dMfmQdjLh1HrG_yzQJquy1sG0xMSy4"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-blue/90 dark:from-slate-900 via-brand-blue/20 dark:via-slate-900/40 to-transparent flex flex-col justify-end p-5">
+              <span class="bg-accent-yellow dark:bg-gold-accent-dark text-primary dark:text-slate-900 text-[10px] font-bold px-2 py-0.5 rounded-md w-fit mb-2 transition-colors duration-300">مميز</span>
+              <h3 class="text-white font-bold text-xl">رمضان كريم ٢٠٢٤</h3>
+              <p class="text-white/90 dark:text-slate-200 text-xs mt-1 transition-colors duration-300">استكشف أدلة الصيام والقيام المتكاملة</p>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-center gap-1.5 mt-4">
+          <div class="h-1.5 w-6 rounded-full bg-brand-blue dark:bg-brand-blue-dark transition-colors duration-300"></div>
+          <div class="h-1.5 w-1.5 rounded-full bg-blue-200 dark:bg-slate-700 transition-colors duration-300"></div>
+          <div class="h-1.5 w-1.5 rounded-full bg-blue-200 dark:bg-slate-700 transition-colors duration-300"></div>
+        </div>
+      </section>
+
+      <!-- شريط الأخبار -->
+      <section class="mt-6 px-4">
+        <div class="flex items-center gap-3 bg-accent-yellow/30 dark:bg-gold-accent-dark/10 border border-gold-accent/20 dark:border-gold-accent-dark/20 p-2.5 rounded-xl transition-colors duration-300">
+          <div class="bg-gold-accent dark:bg-gold-accent-dark text-primary dark:text-slate-900 px-3 py-1 rounded-lg text-[10px] font-bold shrink-0 transition-colors duration-300">آخر الأخبار</div>
+          <div class="overflow-hidden whitespace-nowrap flex-1">
+            <p class="text-xs text-slate-700 dark:text-slate-300 font-medium animate-marquee transition-colors duration-300">
+              ✨ تأملات قرآنية يومية: تفسير سورة الكهف متاح الآن... انطلاق فعاليات الإفطار الجماعي الأسبوع القادم...
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- العلماء -->
+      <section class="mt-8">
+        <div class="flex items-center justify-between px-4 mb-4">
+          <h3 class="text-base font-bold text-slate-800 dark:text-slate-100 transition-colors duration-300">علماؤنا ومحاورونا</h3>
+          <button class="text-brand-blue dark:text-brand-blue-dark text-xs font-bold transition-colors duration-300">عرض الكل</button>
+        </div>
+        <div class="flex gap-5 overflow-x-auto px-4 pb-2">
+          <!-- الشيخ أحمد -->
+          <div class="flex flex-col items-center gap-2 shrink-0">
+            <div class="size-16 rounded-full p-0.5 border-2 border-brand-blue dark:border-brand-blue-dark shadow-md transition-colors duration-300">
+              <img class="w-full h-full rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt7H3XBPJGLADvKHXyFMuWoDkNfd6-FHwtmlVZghtTQ3PSC6aTZhZyDq6ldBzIZY-0qz2XfCJ-9sDlnrS9v1tCBfvDSuSCk1xGlClYFC8ABjvY75OENHrRqmPN3IOquXZqKEFDaCvOvU4GR8FdeGqUT310JrxvhBLnojijlqFbsvCFPiEvhkjtKOZK7lmcPrKcnowrns8or-s10p7nUMDS70w6SFfJG6tD_H_BxRg7YK2Nt9c1PS76ABIwmRW22Ni_z9mmSdLLqCIm"/>
+            </div>
+            <span class="text-[11px] font-bold text-slate-700 dark:text-slate-300 transition-colors duration-300">الشيخ أحمد</span>
+          </div>
+          <!-- د. يوسف -->
+          <div class="flex flex-col items-center gap-2 shrink-0">
+            <div class="size-16 rounded-full p-0.5 border-2 border-blue-100 dark:border-slate-700 transition-colors duration-300">
+              <img class="w-full h-full rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3L6DUpdZ2qSfDQairaZVmqqAwdHQke0daE3z_a5HcToq9vZSGPaXOXUfs5i-GMNc3pOugdEqRsTmClGchanyQqOUhnHQO-EAo5By_EEprfRBDPSS4DSTDh-F3VWciuntVLrqrV5D1oNkn1NjUkcQh7VFW4XMav03u2HhA8pi0SFgk00o0SgSOPU2YAn3bDpSA7-n17LmzzFIIyxi9zg097-cDOqZnbeNfPEFncd0r4LF-iVzad9FmrCOZpiQgPOczbV0z0Jv23iYV"/>
+            </div>
+            <span class="text-[11px] font-bold text-slate-700 dark:text-slate-300 transition-colors duration-300">د. يوسف</span>
+          </div>
+          <!-- الإمام علي -->
+          <div class="flex flex-col items-center gap-2 shrink-0">
+            <div class="size-16 rounded-full p-0.5 border-2 border-blue-100 dark:border-slate-700 transition-colors duration-300">
+              <img class="w-full h-full rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcLqPLGeDvc19OnfbODeUN6_dx0tBq9-e6x6pEkSkKdeY5C6ASSoC-sqcH9s1qDp6n-8c8MoFxci9IMUBEfYmCSJqarM2X0160bi94BKxKU6gl4Mpk3v36_w4OuB7yvM421UOxku4JQGrouSHsi1AfvxdTO2zTFR0DPkDXuy9_uYMbhaC7U8sWC6A070g0BJCyc_dinhHB-1Wb_0XWMpgufNow0nhC4rYzX1edPi0D0R7jIRUHrCq3u2LS9gfmtBrlfpkjUG-8M4WO"/>
+            </div>
+            <span class="text-[11px] font-bold text-slate-700 dark:text-slate-300 transition-colors duration-300">الإمام علي</span>
+          </div>
+          <!-- حافظ خالد -->
+          <div class="flex flex-col items-center gap-2 shrink-0">
+            <div class="size-16 rounded-full p-0.5 border-2 border-blue-100 dark:border-slate-700 transition-colors duration-300">
+              <img class="w-full h-full rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU9okbbLM05H9qOBdV8WPvTv-FoiEquFZfVPLVCGx46Q0FQDRKSkjHJN9J-OomuRlqlhsNuLqf2TATLuWGjFEwYJBiymjrJfnKQHGYj8NsA-N2rUDhn4261ucXSRYDv6GOQJWc5RrrNQrPdmM38UnrPbqZUBO1f6ap56zsRf7LKmfI_w9OyhcP6SNp2X5FfBZSjhZDpDIv0KpQ2vKQRkzxm1i4lpgWUJIyvYyoFHEYZo9N33J8LQD1NGrFUwLjloElDXPuYeDyYszJ"/>
+            </div>
+            <span class="text-[11px] font-bold text-slate-700 dark:text-slate-300 transition-colors duration-300">حافظ خالد</span>
+          </div>
+          <!-- الأستاذة مريم -->
+          <div class="flex flex-col items-center gap-2 shrink-0">
+            <div class="size-16 rounded-full p-0.5 border-2 border-blue-100 dark:border-slate-700 transition-colors duration-300">
+              <img class="w-full h-full rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-JVZu0OhJQwvjd18Etj1-X1rRpzPWmj9ZLlhQul8iNJzIfMwGG_p44cJO1kaZNgElMZL0xeBIacUINudqZf1Dmn01Hmea0lkPvppAvBeEDuCNaaIxEBPgHntZ_ayJ2NPepEMvME2bpyhU_UWSgQX4j70QrXLlEsQnyOCgtvziX6FIZN5rDM4pGXzfQWfEPA9f9aa5EA4VrtYdlur3gwSAsZL4Lbs6_Legftg_OvzjHJ7TmAyRJxN9U304j8K723RRDnHil_ryghGf"/>
+            </div>
+            <span class="text-[11px] font-bold text-slate-700 dark:text-slate-300 transition-colors duration-300">الأستاذة مريم</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- الأقسام الرئيسية -->
+      <section class="mt-8 px-4">
+        <h3 class="text-base font-bold mb-4 text-slate-800 dark:text-slate-100 transition-colors duration-300">الأقسام الرئيسية</h3>
+        <div class="grid grid-cols-1 gap-4">
+          <!-- المكتبة الإسلامية -->
+          <div class="flex items-center p-4 bg-white dark:bg-slate-800 border border-blue-100 dark:border-slate-700 rounded-2xl shadow-sm hover:border-brand-blue dark:hover:border-brand-blue-dark transition-all duration-300 group">
+            <div class="size-14 rounded-xl bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center text-brand-blue dark:text-brand-blue-dark ml-4 shrink-0 transition-colors duration-300">
+              <span class="material-symbols-outlined text-3xl">auto_stories</span>
+            </div>
+            <div class="flex-1">
+              <h4 class="font-bold text-sm text-brand-blue dark:text-brand-blue-dark transition-colors duration-300">المكتبة الإسلامية</h4>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 transition-colors duration-300">تصفح الكتب والمصنفات الكلاسيكية والحديثة</p>
+            </div>
+            <span class="material-symbols-outlined text-slate-300 dark:text-slate-600 group-hover:text-brand-blue dark:group-hover:text-brand-blue-dark transition-colors duration-300">chevron_left</span>
+          </div>
+          <!-- الأحاديث النبوية -->
+          <div class="flex items-center p-4 bg-white dark:bg-slate-800 border border-blue-100 dark:border-slate-700 rounded-2xl shadow-sm hover:border-gold-accent dark:hover:border-gold-accent-dark transition-all duration-300 group">
+            <div class="size-14 rounded-xl bg-accent-yellow/50 dark:bg-gold-accent-dark/20 flex items-center justify-center text-gold-accent dark:text-gold-accent-dark ml-4 shrink-0 transition-colors duration-300">
+              <span class="material-symbols-outlined text-3xl">history_edu</span>
+            </div>
+            <div class="flex-1">
+              <h4 class="font-bold text-sm text-gold-accent dark:text-gold-accent-dark transition-colors duration-300">الأحاديث النبوية</h4>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 transition-colors duration-300">روايات صحيحة وموثقة من السنة المطهرة</p>
+            </div>
+            <span class="material-symbols-outlined text-slate-300 dark:text-slate-600 group-hover:text-gold-accent dark:group-hover:text-gold-accent-dark transition-colors duration-300">chevron_left</span>
+          </div>
+          <!-- أهم اللزامات -->
+          <div class="flex items-center p-4 bg-white dark:bg-slate-800 border border-blue-100 dark:border-slate-700 rounded-2xl shadow-sm hover:border-brand-blue dark:hover:border-brand-blue-dark transition-all duration-300 group">
+            <div class="size-14 rounded-xl bg-blue-100/50 dark:bg-blue-900/30 flex items-center justify-center text-brand-blue dark:text-brand-blue-dark ml-4 shrink-0 transition-colors duration-300">
+              <span class="material-symbols-outlined text-3xl">verified</span>
+            </div>
+            <div class="flex-1">
+              <h4 class="font-bold text-sm text-brand-blue dark:text-brand-blue-dark transition-colors duration-300">أهم اللزامات</h4>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 transition-colors duration-300">تعلم أحكام الصلاة، الزكاة والواجبات الدينية</p>
+            </div>
+            <span class="material-symbols-outlined text-slate-300 dark:text-slate-600 group-hover:text-brand-blue dark:group-hover:text-brand-blue-dark transition-colors duration-300">chevron_left</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- أهم المقاطع -->
+      <section class="mt-10 mb-6">
+        <div class="flex items-center justify-between px-4 mb-4">
+          <h3 class="text-base font-bold text-slate-800 dark:text-slate-100 transition-colors duration-300">أهم المقاطع</h3>
+          <button class="px-4 py-1.5 bg-brand-blue dark:bg-brand-blue-dark text-white dark:text-slate-900 text-[11px] font-bold rounded-lg hover:bg-primary dark:hover:bg-blue-400 transition-colors duration-300">عرض الكل</button>
+        </div>
+        <div class="flex gap-4 overflow-x-auto px-4 pb-4">
+          <!-- مقطع 1 -->
+          <div class="shrink-0 w-72">
+            <div class="relative aspect-video rounded-2xl overflow-hidden mb-3 shadow-md border border-blue-100 dark:border-slate-700 transition-colors duration-300">
+              <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2ulc7gfn5V1L0XCixNT6S4V7S9u-h_-3-FSf8bZ7vbP6DDnznzHn9n7RAgj9AlD--Spj_LQIzu28yDPZOa7nOPrxTH-FsmYeujoNpV2E_gmznQKbXWh63GUW6IzbYKmtIQdM7g3ldzEhwSUXGuaRCguqgkyTFNJRU1goiII8y8PjFs8qjZ9-jsBAF-9lR6utSEow98SDfIKtxHJekx7iJqfavCsT8i0N0ey2nPiqdbGDvHNlw9dnJpfJXPDsQJfBemyqAs7d-_CzV"/>
+              <div class="absolute inset-0 bg-black/20 dark:bg-black/40 flex items-center justify-center transition-colors duration-300">
+                <div class="size-12 rounded-full bg-brand-blue dark:bg-brand-blue-dark text-white dark:text-slate-900 flex items-center justify-center shadow-lg transform active:scale-90 transition-all duration-300">
+                  <span class="material-symbols-outlined text-3xl dark:fill-1">play_arrow</span>
+                </div>
+              </div>
+              <span class="absolute bottom-3 left-3 bg-brand-blue/80 dark:bg-slate-900/80 backdrop-blur-sm text-white text-[10px] px-2 py-0.5 rounded-md transition-colors duration-300">١٢:٤٥</span>
+            </div>
+            <h5 class="text-sm font-bold text-slate-800 dark:text-slate-100 line-clamp-1 transition-colors duration-300">جوهر الصبر في الإسلام</h5>
+            <p class="text-[10px] text-slate-500 dark:text-slate-500 mt-1 transition-colors duration-300">٢.٤ ألف مشاهدة • منذ يومين</p>
+          </div>
+          <!-- مقطع 2 -->
+          <div class="shrink-0 w-72">
+            <div class="relative aspect-video rounded-2xl overflow-hidden mb-3 shadow-md border border-blue-100 dark:border-slate-700 transition-colors duration-300">
+              <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXJ8ZABMc8cmno7XZMnUaNpawsCccHEXKI6Y3hIcnnHkuxnUvV_uwGWIVOd5_LqJAQOOMKaRnk9AcKuuYEgDXORuHe6OZ_Lq1UzPvqsuEWA3HalHq8ykQ364sF4kpt7FRogS_fzuHqtfGFIB8muDjcQZyc_WlxPOPAGx0mVLwZBKdMuwlqNOtYojTAfSIhzBkBw_1OXujZFGTbc6WAQ6S3GYZIk_pftDxb8pQ4cTugl4JkhSu8BrZg-pWqyCnv-39gW8oEs9RsQRyg"/>
+              <div class="absolute inset-0 bg-black/20 dark:bg-black/40 flex items-center justify-center transition-colors duration-300">
+                <div class="size-12 rounded-full bg-brand-blue dark:bg-brand-blue-dark text-white dark:text-slate-900 flex items-center justify-center shadow-lg transform active:scale-90 transition-all duration-300">
+                  <span class="material-symbols-outlined text-3xl dark:fill-1">play_arrow</span>
+                </div>
+              </div>
+              <span class="absolute bottom-3 left-3 bg-brand-blue/80 dark:bg-slate-900/80 backdrop-blur-sm text-white text-[10px] px-2 py-0.5 rounded-md transition-colors duration-300">٠٨:٢٠</span>
+            </div>
+            <h5 class="text-sm font-bold text-slate-800 dark:text-slate-100 line-clamp-1 transition-colors duration-300">تاريخ العمارة الإسلامية</h5>
+            <p class="text-[10px] text-slate-500 dark:text-slate-500 mt-1 transition-colors duration-300">٥.١ ألف مشاهدة • منذ أسبوع</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- شريط التنقل السفلي -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-t border-blue-100 dark:border-slate-800 px-2 py-3 flex justify-around items-center z-50 transition-colors duration-300">
+      <a class="flex flex-col items-center gap-1 group w-1/5" href="dashboard.html">
+        <div class="size-10 flex items-center justify-center rounded-xl bg-brand-blue dark:bg-brand-blue-dark text-white dark:text-slate-900 shadow-lg shadow-blue-500/30 dark:shadow-blue-500/20 transition-colors duration-300">
+          <span class="material-symbols-outlined fill-1 text-xl">home</span>
+        </div>
+        <span class="text-[9px] font-bold text-brand-blue dark:text-brand-blue-dark transition-colors duration-300">الرئيسية</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 group text-slate-400 dark:text-slate-500 w-1/5 transition-colors duration-300" href="location_on.html">
+        <div class="size-10 flex items-center justify-center rounded-xl transition-colors duration-300">
+          <span class="material-symbols-outlined text-xl">location_on</span>
+        </div>
+        <span class="text-[9px] font-medium">المواقع</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 group text-slate-400 dark:text-slate-500 w-1/5 transition-colors duration-300" href="group.html">
+        <div class="size-10 flex items-center justify-center rounded-xl transition-colors duration-300">
+          <span class="material-symbols-outlined text-xl">group</span>
+        </div>
+        <span class="text-[9px] font-medium">الأصدقاء</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 group text-slate-400 dark:text-slate-500 w-1/5 transition-colors duration-300" href="forum.html">
+        <div class="size-10 flex items-center justify-center rounded-xl transition-colors duration-300">
+          <span class="material-symbols-outlined text-xl">forum</span>
+        </div>
+        <span class="text-[9px] font-medium">غرف الدردشة</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 group text-slate-400 dark:text-slate-500 w-1/5 transition-colors duration-300" href="settings.html">
+        <div class="size-10 flex items-center justify-center rounded-xl transition-colors duration-300">
+          <span class="material-symbols-outlined text-xl">settings</span>
+        </div>
+        <span class="text-[9px] font-medium">الإعدادات</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- سكربت تبديل الوضع -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const htmlElement = document.documentElement;
+      
+      // التحقق من التفضيل المحفوظ أو تفضيل النظام
+      const savedTheme = localStorage.getItem('theme');
+      const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      
+      if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+        htmlElement.classList.add('dark');
+        themeIcon.textContent = 'light_mode';
+      } else {
+        htmlElement.classList.remove('dark');
+        themeIcon.textContent = 'dark_mode';
+      }
+      
+      // وظيفة التبديل
+      themeToggle.addEventListener('click', function() {
+        if (htmlElement.classList.contains('dark')) {
+          htmlElement.classList.remove('dark');
+          localStorage.setItem('theme', 'light');
+          themeIcon.textContent = 'dark_mode';
+        } else {
+          htmlElement.classList.add('dark');
+          localStorage.setItem('theme', 'dark');
+          themeIcon.textContent = 'light_mode';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

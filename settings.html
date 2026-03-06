@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html class="light" dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>إعدادات الملف الشخصي - الهوية الموحدة</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "accent-yellow": "#FFD700",
+                        "background-light": "#F8FAFC",
+                        "background-dark": "#0F172A",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply font-display bg-background-light text-slate-900 dark:bg-background-dark dark:text-white;
+            }
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .nav-item-active .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen">
+<div class="relative flex h-full min-h-screen w-full flex-col max-w-md mx-auto bg-white dark:bg-slate-900 shadow-2xl overflow-x-hidden">
+<div class="flex items-center justify-between bg-white dark:bg-slate-900 p-4 border-b border-slate-100 dark:border-slate-800 sticky top-0 z-20">
+<button class="text-primary flex size-10 items-center justify-center rounded-full hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors">
+<span class="material-symbols-outlined !text-3xl">chevron_right</span>
+</button>
+<h2 class="text-xl font-bold text-slate-800 dark:text-white">الإعدادات</h2>
+<div class="size-10"></div>
+</div>
+<div class="flex-1 overflow-y-auto pb-32">
+<div class="flex flex-col items-center pt-8 pb-6 px-6 bg-gradient-to-b from-blue-50/50 to-transparent dark:from-blue-900/10">
+<div class="relative group">
+<div class="bg-slate-200 dark:bg-slate-700 aspect-square rounded-full h-32 w-32 border-4 border-white dark:border-slate-800 shadow-xl overflow-hidden">
+<img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAw9YUkDbV5OAS_-iPG2eYWdOJuYS5xKbw8YgLnKOK9x1iL0isebpShYj0SH83yjwU7D8cw3VixBvvUu4VGT3VfJ5ToLKISm5CnsOBOct-2QaeCfFiPlYsbvblzHkscIM10YBzQqiFtDp6ySbcRUuBdTIYwBTzvdCFlnxpgQPgFM6DYpjwE1ix_pJouCQje5fCMEFs55uR5depfC9Kc0ePImJphtJ1Ykma40172fPnTXXFWlKBXzlx7f9qyFb7na5kyM5LWWkkgqY9g"/>
+</div>
+<button class="absolute bottom-1 right-1 bg-primary text-white p-2.5 rounded-full border-4 border-white dark:border-slate-800 shadow-lg flex items-center justify-center hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+</button>
+</div>
+<div class="mt-4 text-center">
+<p class="text-xl font-bold">تعديل الملف الشخصي</p>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-1">تحديث معلوماتك الشخصية وصورة الحساب</p>
+</div>
+</div>
+<div class="px-6 space-y-5">
+<div class="space-y-1.5">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300 mr-1">الاسم الكامل</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute right-4 text-slate-400">person</span>
+<input class="w-full h-13 pr-12 pl-4 bg-slate-50 dark:bg-slate-800 border-none rounded-2xl focus:ring-2 focus:ring-primary/20 focus:bg-white dark:focus:bg-slate-700 transition-all text-[15px]" type="text" value="أحمد محمد"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300 mr-1">اسم المستخدم</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute right-4 text-slate-400">alternate_email</span>
+<input class="w-full h-13 pr-12 pl-4 bg-slate-50 dark:bg-slate-800 border-none rounded-2xl focus:ring-2 focus:ring-primary/20 transition-all text-left dir-ltr text-[15px]" type="text" value="ahmed_dev"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300 mr-1">تاريخ التولد</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute right-4 text-slate-400">calendar_today</span>
+<input class="w-full h-13 pr-12 pl-4 bg-slate-50 dark:bg-slate-800 border-none rounded-2xl focus:ring-2 focus:ring-primary/20 transition-all text-[15px]" type="date" value="1995-01-01"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300 mr-1">البلد</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute right-4 text-slate-400 pointer-events-none">public</span>
+<select class="w-full h-13 pr-12 pl-4 bg-slate-50 dark:bg-slate-800 border-none rounded-2xl focus:ring-2 focus:ring-primary/20 transition-all appearance-none text-[15px]">
+<option value="SA">المملكة العربية السعودية</option>
+<option value="EG">مصر</option>
+<option value="AE">الإمارات العربية المتحدة</option>
+<option value="QA">قطر</option>
+</select>
+<span class="material-symbols-outlined absolute left-4 text-slate-400 pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300 mr-1">رقم الهاتف</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute right-4 text-slate-400">call</span>
+<input class="w-full h-13 pr-12 pl-4 bg-slate-50 dark:bg-slate-800 border-none rounded-2xl focus:ring-2 focus:ring-primary/20 transition-all text-left dir-ltr text-[15px]" type="tel" value="+966 50 123 4567"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300 mr-1">كلمة المرور</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute right-4 text-slate-400">lock</span>
+<input class="w-full h-13 pr-12 pl-12 bg-slate-50 dark:bg-slate-800 border-none rounded-2xl focus:ring-2 focus:ring-primary/20 transition-all text-[15px]" type="password" value="••••••••"/>
+<span class="material-symbols-outlined absolute left-4 text-slate-400 cursor-pointer">visibility</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300 mr-1">تأكيد كلمة المرور</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute right-4 text-slate-400">lock_reset</span>
+<input class="w-full h-13 pr-12 pl-4 bg-slate-50 dark:bg-slate-800 border-none rounded-2xl focus:ring-2 focus:ring-primary/20 transition-all text-[15px]" type="password" value="••••••••"/>
+</div>
+</div>
+<div class="pt-6">
+<button class="w-full h-14 bg-primary text-white font-bold rounded-2xl shadow-lg shadow-blue-500/25 active:scale-[0.98] transition-all text-lg flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">save</span>
+<span>حفظ التعديلات</span>
+</button>
+</div>
+<div class="pb-10">
+<button class="w-full h-14 bg-red-50 dark:bg-red-900/10 text-red-600 dark:text-red-400 font-bold rounded-2xl flex items-center justify-center gap-2 border-2 border-transparent hover:border-red-100 dark:hover:border-red-900/30 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined">logout</span>
+<span>تسجيل الخروج</span>
+</button>
+</div>
+</div>
+</div>
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-t border-blue-100 dark:border-slate-800 px-2 py-3 flex justify-around items-center z-50 transition-colors duration-300">
+<a class="flex flex-col items-center gap-1 group w-1/5" href="dashboard.html">
+<div class="size-10 flex items-center justify-center rounded-xl transition-colors duration-300">
+<span class="material-symbols-outlined text-xl">home</span>
+</div>
+<span class="text-[9px] font-medium text-slate-400 dark:text-slate-500">الرئيسية</span>
+</a>
+<a class="flex flex-col items-center gap-1 group w-1/5" href="location_on.html">
+<div class="size-10 flex items-center justify-center rounded-xl transition-colors duration-300">
+<span class="material-symbols-outlined text-xl">location_on</span>
+</div>
+<span class="text-[9px] font-medium text-slate-400 dark:text-slate-500">المواقع</span>
+</a>
+<a class="flex flex-col items-center gap-1 group w-1/5" href="group.html">
+<div class="size-10 flex items-center justify-center rounded-xl transition-colors duration-300">
+<span class="material-symbols-outlined text-xl">group</span>
+</div>
+<span class="text-[9px] font-medium text-slate-400 dark:text-slate-500">الأصدقاء</span>
+</a>
+<a class="flex flex-col items-center gap-1 group w-1/5" href="forum.html">
+<div class="size-10 flex items-center justify-center rounded-xl transition-colors duration-300">
+<span class="material-symbols-outlined text-xl">forum</span>
+</div>
+<span class="text-[9px] font-medium text-slate-400 dark:text-slate-500">غرف الدردشة</span>
+</a>
+<a class="flex flex-col items-center gap-1 group w-1/5" href="settings.html">
+<div class="relative size-10 flex items-center justify-center rounded-xl bg-primary text-white shadow-lg shadow-blue-500/30 transition-colors duration-300">
+<span class="material-symbols-outlined fill-1 text-xl">settings</span>
+<div class="absolute -top-1 -right-1 w-2 h-2 bg-accent-yellow rounded-full border-2 border-white dark:border-slate-900"></div>
+</div>
+<span class="text-[9px] font-bold text-primary">الإعدادات</span>
+</a>
+</div>
+</div>
+
+<!-- سكريبت المود الليلي -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const htmlElement = document.documentElement;
+    
+    const savedTheme = localStorage.getItem('theme');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    
+    if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+      htmlElement.classList.add('dark');
+    } else {
+      htmlElement.classList.remove('dark');
+    }
+  });
+</script>
+</body>
+</html>

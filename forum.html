@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html class="light" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;family=Noto+Sans+Arabic:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f8fafc",
+                        "background-dark": "#0f172a",
+                        "accent-yellow": "#FFD700",
+                        "slate-custom": "#64748b"
+                    },
+                    fontFamily: {
+                        "display": ["Noto Sans Arabic", "Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                font-family: "Noto Sans Arabic", sans-serif;
+                @apply bg-slate-50 text-slate-900 antialiased;
+            }
+        }
+        .islamic-pattern-overlay {
+            background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDFXEdoSYVRuS5wwbUsuutxBhhh10Ofu7MUQYcRJYMGXPCw3T5GwEoOaWMl2u53B9x9-fNq7XWsgs7X_DpYrOz9XiA8pavuhUM0kI4YHR-cSLYas_sq_efmj_RNVkoOOiTZlgmqyFQ86zJsM6mECaygtpSnyN87dpwap3xVcAnosnHeBAaonTXrooSn9XNklQKdCmhnBhlXHrOQF1TZIbf7rpFpr-C27D6GPi_FTizCpRghUaYk2SxPzIkBZaoqYS0A0nr8koAKoDXx");
+            background-repeat: repeat;
+            background-size: 200px;
+            opacity: 0.03;
+            pointer-events: none;
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .active-tab-glow {
+            box-shadow: 0 4px 14px 0 rgba(19, 127, 236, 0.25);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark">
+<div class="relative flex min-h-screen w-full flex-col max-w-[430px] mx-auto bg-white dark:bg-slate-900 shadow-2xl overflow-x-hidden border-x border-slate-100 dark:border-slate-800">
+<div class="fixed inset-0 islamic-pattern-overlay"></div>
+<div class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 ios-blur border-b border-slate-100 dark:border-slate-800">
+<div class="flex items-center px-4 pt-6 pb-4 justify-between">
+<a href="index.html" class="flex size-10 items-center justify-center rounded-full bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-[22px]">arrow_forward</span>
+</a>
+<h1 class="text-xl font-bold text-slate-900 dark:text-white">غرف الدردشة</h1>
+<div class="flex size-10 items-center justify-center rounded-full bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-[22px]">search</span>
+</div>
+</div>
+<div class="px-4 pb-4">
+<div class="flex p-1.5 bg-slate-100/80 dark:bg-slate-800/80 rounded-2xl gap-1">
+<button class="flex-1 py-2.5 text-[13px] font-bold rounded-xl bg-primary text-white shadow-sm active-tab-glow transition-all">
+                        المنضم إليها
+                    </button>
+<button class="flex-1 py-2.5 text-[13px] font-bold rounded-xl text-slate-500 dark:text-slate-400 hover:bg-white/60 dark:hover:bg-slate-700/60 transition-all">
+                        المفضلة
+                    </button>
+<button class="flex-1 py-2.5 text-[13px] font-bold rounded-xl text-slate-500 dark:text-slate-400 hover:bg-white/60 dark:hover:bg-slate-700/60 transition-all">
+                        المتاحة
+                    </button>
+</div>
+</div>
+</div>
+<div class="relative z-10 flex-1 px-4 py-4">
+<div class="flex items-center justify-between mb-4 px-1">
+<h3 class="text-[11px] font-bold text-slate-400 uppercase tracking-[0.1em]">غرفك النشطة (٤)</h3>
+<button class="flex items-center gap-1 text-primary text-xs font-bold">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+                    تصفية
+                </button>
+</div>
+<div class="flex flex-col gap-3">
+<div class="group flex items-center gap-3 bg-white dark:bg-slate-800/80 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all">
+<div class="relative">
+<div class="h-14 w-14 rounded-2xl overflow-hidden border-2 border-slate-50 dark:border-slate-700 shadow-sm" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBoTZnaA4FFjcMtifc615H7vjr4KkwEb8Y74RGF6s6y0nTmOkARt0tU-9WUXdA_MWpxf7UAe_g232iQffMVvOrPpKTaMD66lqsVK0bVigUKCLT9bkBa1bbc6FXYOPsDDssbZxG9z9WIuqgtVBWuSDhUlZ7cYBTJWyPCEXxrfrWOmcTgugPXkjQEG1qMLBZSlydEqaa0oD0eSzvNKCidjHTuqOMQdDFvWh39cncxlzPSTRw8hPcPFHCmoye-1Qk1BkRJLDX_P7snb8tq"); background-size: cover; background-position: center;'>
+</div>
+<div class="absolute -bottom-1 -right-1 h-4 w-4 bg-green-500 border-2 border-white dark:border-slate-900 rounded-full"></div>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<p class="text-slate-900 dark:text-white text-[15px] font-bold truncate">حلقات الذكر اليومية</p>
+<span class="material-symbols-outlined text-accent-yellow text-[16px]" style="font-variation-settings: 'FILL' 1">verified</span>
+</div>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px] text-slate-400">groups</span>
+<p class="text-slate-400 dark:text-slate-500 text-[12px] font-medium">١٢٠ مشارك نشط</p>
+</div>
+</div>
+<a href="groups.html" class="h-9 px-5 bg-primary text-white text-[13px] font-bold rounded-xl shadow-lg shadow-primary/20 hover:bg-primary/90 active:scale-95 transition-all">
+                        دخول
+                    </a>
+</div>
+<div class="flex items-center gap-3 bg-white dark:bg-slate-800/80 p-3.5 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-all">
+<div class="h-14 w-14 rounded-2xl overflow-hidden border-2 border-slate-50 dark:border-slate-700 shadow-sm" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBHsQhWFMN7jh6e6wlS3bAZWnrvtlSvqwiP1ZNLsdcCW__AGj55v2Q-BYbjoK5F25JR6FAgoKtFRiu_CXMaLULRfSjlZYjhIku09cg-8PvWiKYibuboeI_saudN9hkZ_R_4l8ithnu8uPxWlmF6QHJTUu3roOdfMCjfEixuqIxLDonEIoDd5k1J7dPGufseh8OqQGbiiYKrDVOICgu7ztMlp4LP17j9fwyVocCgJFOv8X1OuGX9O5JeQqiiRMMyajenAIDW0x607KoL"); background-size: cover; background-position: center;'>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<p class="text-slate-900 dark:text-white text-[15px] font-bold truncate">تفسير القرآن الكريم</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px] text-slate-400">groups</span>
+<p class="text-slate-400 dark:text-slate-500 text-[12px] font-medium">٨٥ مشارك</p>
+</div>
+</div>
+<a href="groups.html" class="h-9 px-5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-[13px] font-bold rounded-xl hover:bg-slate-200 dark:hover:bg-slate-600 active:scale-95 transition-all">
+                        دخول
+                    </a>
+</div>
+<div class="mt-4 mb-2 px-1">
+<h3 class="text-[13px] font-bold text-slate-800 dark:text-slate-200">غرف مقترحة قد تهمك</h3>
+</div>
+<div class="flex items-center gap-3 bg-primary/[0.03] dark:bg-primary/[0.07] p-3.5 rounded-2xl border border-primary/10 transition-all">
+<div class="h-14 w-14 rounded-2xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-sm" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC-s6rD-IkZMVuCtdRm4NCGGXodm5-Ys3Mi_KUCJPLkfXZMES94FlmWcBN7jjFqKPKdZRzez814IfrGzkZfSr4n8SHwu_9AmfIikfYYFvXmKyOzwQgXTt2c1IzO9th18S0foTygg5_Jzl7woo-uDcc4KeLxtr7KFn7cvxbUO44YboC9gSWp0GZmguZ1gZFE5CmcP37XtvgttSa_IjAeK-Mx37wCjwceLmNsquWAq8o-7ueuwj_4SY3QLDBBKJMWJhGe7OLnIw7Uleqg"); background-size: cover; background-position: center;'>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<p class="text-slate-900 dark:text-white text-[15px] font-bold truncate">الفقه الميسّر</p>
+<p class="text-primary text-[11px] font-bold mt-0.5">غرفة تعليمية جديدة</p>
+</div>
+<button class="h-9 px-5 bg-primary/10 text-primary text-[13px] font-bold rounded-xl hover:bg-primary/20 active:scale-95 transition-all">
+                        انضمام
+                    </button>
+</div>
+</div>
+<div class="h-32"></div>
+</div>
+<div class="fixed bottom-28 left-6 z-40">
+<button class="bg-primary hover:bg-primary/90 text-white h-14 w-14 rounded-2xl shadow-xl shadow-primary/30 flex items-center justify-center active:scale-90 transition-all border-2 border-white/20">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+</div>
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-t border-blue-100 dark:border-slate-800 px-2 py-3 flex justify-around items-center z-50 transition-colors duration-300">
+      <a class="flex flex-col items-center gap-1 group w-1/5" href="dashboard.html">
+        <div class="size-10 flex items-center justify-center rounded-xl transition-colors duration-300">
+          <span class="material-symbols-outlined text-xl">home</span>
+        </div>
+        <span class="text-[9px] font-medium text-slate-400 dark:text-slate-500">الرئيسية</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 group w-1/5" href="location_on.html">
+        <div class="size-10 flex items-center justify-center rounded-xl transition-colors duration-300">
+          <span class="material-symbols-outlined text-xl">location_on</span>
+        </div>
+        <span class="text-[9px] font-medium text-slate-400 dark:text-slate-500">المواقع</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 group w-1/5" href="group.html">
+        <div class="size-10 flex items-center justify-center rounded-xl transition-colors duration-300">
+          <span class="material-symbols-outlined text-xl">group</span>
+        </div>
+        <span class="text-[9px] font-medium text-slate-400 dark:text-slate-500">الأصدقاء</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 group w-1/5" href="forum.html">
+        <div class="size-10 flex items-center justify-center rounded-xl bg-primary text-white shadow-lg shadow-blue-500/30 transition-colors duration-300">
+          <span class="material-symbols-outlined fill-1 text-xl">forum</span>
+        </div>
+        <span class="text-[9px] font-bold text-primary">غرف الدردشة</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 group w-1/5" href="settings.html">
+        <div class="size-10 flex items-center justify-center rounded-xl transition-colors duration-300">
+          <span class="material-symbols-outlined text-xl">settings</span>
+        </div>
+        <span class="text-[9px] font-medium text-slate-400 dark:text-slate-500">الإعدادات</span>
+      </a>
+    </div>
+</div>
+
+<!-- سكريبت المود الليلي -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const htmlElement = document.documentElement;
+    
+    const savedTheme = localStorage.getItem('theme');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    
+    if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+      htmlElement.classList.add('dark');
+    } else {
+      htmlElement.classList.remove('dark');
+    }
+  });
+</script>
+
+</body>

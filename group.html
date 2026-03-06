@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>تطبيق إسلامي - الأصدقاء</title>
+  
+  <!-- المكتبات الخارجية (محفوظة كما طلبت) -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <!-- إعدادات Tailwind -->
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#137fec",
+            "background-light": "#f6f7f8",
+            "background-dark": "#101922",
+          },
+          fontFamily: {
+            "display": ["Manrope", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.5rem",
+            "lg": "1rem",
+            "xl": "1.5rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    body {
+      font-family: 'Manrope', sans-serif;
+      min-height: max(884px, 100dvh);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .material-symbols-fill {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .tab-btn.active {
+      box-shadow: 0 2px 8px rgba(19, 127, 236, 0.15);
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+  <div class="relative flex min-h-screen w-full flex-col max-w-[430px] mx-auto bg-white dark:bg-background-dark shadow-2xl">
+    
+    <!-- الهيدر -->
+    <header class="sticky top-0 z-10 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md px-4 py-4 flex items-center justify-between border-b border-primary/10">
+      <button class="p-2 hover:bg-primary/5 rounded-full transition-colors text-primary">
+        <span class="material-symbols-outlined font-bold">chevron_right</span>
+      </button>
+      <h1 class="text-xl font-bold tracking-tight">الأصدقاء</h1>
+      <button class="p-2 hover:bg-primary/5 rounded-full transition-colors text-primary">
+        <span class="material-symbols-outlined">person_add</span>
+      </button>
+    </header>
+
+    <!-- أزرار التبويب -->
+    <div class="px-4 py-4">
+      <div class="flex p-1.5 bg-primary/5 dark:bg-white/5 rounded-xl">
+        <button class="tab-btn flex-1 py-3 px-4 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-primary text-primary dark:text-white active" 
+                data-tab="followers" 
+                onclick="switchTab('followers')">
+          المتابِعون
+        </button>
+        <button class="tab-btn flex-1 py-3 px-4 rounded-lg text-sm font-semibold transition-all text-slate-500 dark:text-slate-400" 
+                data-tab="following" 
+                onclick="switchTab('following')">
+          أتابعهم
+        </button>
+      </div>
+    </div>
+
+    <!-- شريط البحث -->
+    <div class="px-4 pb-4">
+      <div class="relative flex items-center">
+        <span class="material-symbols-outlined absolute right-3 text-slate-400">search</span>
+        <input class="w-full pr-10 pl-4 py-3 bg-primary/5 dark:bg-white/5 border-none rounded-xl text-sm focus:ring-2 focus:ring-primary/20 placeholder:text-slate-400" 
+               id="search-input"
+               placeholder="البحث عن صديق..." 
+               type="text"/>
+      </div>
+    </div>
+
+    <!-- منطقة المحتوى -->
+    <main class="flex-1 overflow-y-auto px-4 space-y-2 pb-32">
+      
+      <!-- محتوى المتابعون (تاب 1) -->
+      <div id="followers-content" class="tab-content">
+        
+        <!-- مستخدم 1 -->
+        <div class="flex items-center gap-3 p-3 bg-white dark:bg-white/5 border border-primary/5 rounded-xl hover:border-primary/20 transition-all user-card">
+          <div class="relative flex-shrink-0">
+            <div class="h-12 w-12 rounded-full bg-cover bg-center border-2 border-primary/10" 
+                 style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCIM_aJn-3YIarjdLp41g6OVwGUW4U2rQhoIPXIIn0GG62f2VrQnh_1PMSlZYeuQeY0BkGL_h_RR-gz-a7OnEQ3fL-JgvWfnbjwlU62jyRA9ZQZPQJUW4zynvz3wF9tcQfB2OVgYLSUYMXkl5QssPRKZhufEzoQMY_m4b9422P77zeD4yKHLGIYgDGsS5363Yrshai0Y7Ej5s6my5X7cBGINOsU6xFANZMxPq_YGK-WCK7NAAe6EWvK3nUvQk4W_zbytFHjvR2QaKiM')"></div>
+            <div class="absolute bottom-0 right-0 h-3.5 w-3.5 bg-green-500 border-2 border-white dark:border-background-dark rounded-full"></div>
+          </div>
+          <div class="flex-1 flex flex-col min-w-0">
+            <h3 class="font-bold text-sm truncate">عبد الرحمن العتيبي</h3>
+            <p class="text-[10px] text-slate-500 dark:text-slate-400 truncate">@abdulrahman_99</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="h-9 px-3 flex items-center justify-center gap-1.5 text-primary bg-primary/10 dark:bg-primary/20 rounded-full hover:bg-primary/30 transition-colors">
+              <span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+              <span class="text-[11px] font-bold">مراسلة</span>
+            </button>
+            <button class="px-4 py-2 bg-primary text-white text-[11px] font-bold rounded-full hover:bg-primary/90 transition-colors min-w-[80px]">
+              رد المتابعة
+            </button>
+          </div>
+        </div>
+        
+        <!-- مستخدم 2 -->
+        <div class="flex items-center gap-3 p-3 bg-white dark:bg-white/5 border border-primary/5 rounded-xl hover:border-primary/20 transition-all user-card">
+          <div class="relative flex-shrink-0">
+            <div class="h-12 w-12 rounded-full bg-cover bg-center border-2 border-primary/10" 
+                 style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBjUpFrF5U79sKLunTwkz4Xx3KbdBAUf7KiUt2NBIDlYgkR_iqTD0ICSdozVIiwe4PJANU9Dsh1Ce2ZlLhi4rx3HgNgXECiyML_RaX6m_VXpr3WpuuT8qxuLPRbe30J45k_Z5g8t5lieCy9fh9w_Ewd-IuAFpN7BXjPm4fR6xlwyAsHjWwEnqP_PJuMDRd-nFvYeigsV7fpxmUvLbMp7bN9TL7yNloQJSg1k4CPJBVpMoow77sZEMNZiaP905K1ka7-dK0XaZMrTCJ3')"></div>
+          </div>
+          <div class="flex-1 flex flex-col min-w-0">
+            <h3 class="font-bold text-sm truncate">عمر الفاروق</h3>
+            <p class="text-[10px] text-slate-500 dark:text-slate-400 truncate">@omer_farooq</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="h-9 px-3 flex items-center justify-center gap-1.5 text-primary bg-primary/10 dark:bg-primary/20 rounded-full hover:bg-primary/30 transition-colors">
+              <span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+              <span class="text-[11px] font-bold">مراسلة</span>
+            </button>
+            <button class="px-4 py-2 bg-primary text-white text-[11px] font-bold rounded-full hover:bg-primary/90 transition-colors min-w-[80px]">
+              رد المتابعة
+            </button>
+          </div>
+        </div>
+        
+        <!-- مستخدم 3 -->
+        <div class="flex items-center gap-3 p-3 bg-white dark:bg-white/5 border border-primary/5 rounded-xl hover:border-primary/20 transition-all user-card">
+          <div class="relative flex-shrink-0">
+            <div class="h-12 w-12 rounded-full bg-cover bg-center border-2 border-primary/10" 
+                 style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBw0pS2rz_ADFtA0xJhAm0K7I5yUJe6Zd6uKIcNfgbuE3PgOV6qrFPRNI2tNUDKPTmn8oi3q4Dcb87gAswfrspqr_sMuJ37v_o-iORJVn9eccHpT_ZecNmEI8WQWPQUCuEcy9JZ6NIHwWknDy7CsON_5FxXw4a_NnZmgA6lOSe9xrhQ9vk59K25R_YqT3T-Mid5hnI2JtiJUJ-0OBwDFUkhh_m3sff_MJH2wLTlAbFoLG5ygEhhYEoGy0eRVzBe3fCF-0eAZdEUjpgM')"></div>
+          </div>
+          <div class="flex-1 flex flex-col min-w-0">
+            <h3 class="font-bold text-sm truncate">فاطمة الزهراء</h3>
+            <p class="text-[10px] text-slate-500 dark:text-slate-400 truncate">@fatima_z</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="h-9 px-3 flex items-center justify-center gap-1.5 text-primary bg-primary/10 dark:bg-primary/20 rounded-full hover:bg-primary/30 transition-colors">
+              <span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+              <span class="text-[11px] font-bold">مراسلة</span>
+            </button>
+            <button class="px-4 py-2 bg-primary text-white text-[11px] font-bold rounded-full hover:bg-primary/90 transition-colors min-w-[80px]">
+              رد المتابعة
+            </button>
+          </div>
+        </div>
+        
+        <!-- مستخدم 4 -->
+        <div class="flex items-center gap-3 p-3 bg-white dark:bg-white/5 border border-primary/5 rounded-xl hover:border-primary/20 transition-all user-card">
+          <div class="relative flex-shrink-0">
+            <div class="h-12 w-12 rounded-full bg-cover bg-center border-2 border-primary/10" 
+                 style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCA9kALm4neJEW6g3sbeeaBqjBCSzE7dX3PL_BE6_nsPDOASm2X1Ke293Vn_aOEUf5yaE_ACPgI9vPyVZ7l8N_tEHrpvjBzQM7N4H_Bi2B5rtP9b7FPHEbQcE-TztQSz_oTD6vaMOFmAm9PpbBcYticy1-HMoSWdutxF6TCqCJrupiFiypY90BwLFB2FgGccx6mqpGiXAK5Lcuax7slyWZKZHg7PFKBWq0MfTcVZAkL7vVH8HviAHTx3djn9QN59Hj_WbjKyQKJRHpm')"></div>
+          </div>
+          <div class="flex-1 flex flex-col min-w-0">
+            <h3 class="font-bold text-sm truncate">ياسين محمد</h3>
+            <p class="text-[10px] text-slate-500 dark:text-slate-400 truncate">@yassin_m</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="h-9 px-3 flex items-center justify-center gap-1.5 text-primary bg-primary/10 dark:bg-primary/20 rounded-full hover:bg-primary/30 transition-colors">
+              <span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+              <span class="text-[11px] font-bold">مراسلة</span>
+            </button>
+            <button class="px-4 py-2 bg-primary text-white text-[11px] font-bold rounded-full hover:bg-primary/90 transition-colors min-w-[80px]">
+              رد المتابعة
+            </button>
+          </div>
+        </div>
+        
+        <!-- مستخدم 5 -->
+        <div class="flex items-center gap-3 p-3 bg-white dark:bg-white/5 border border-primary/5 rounded-xl hover:border-primary/20 transition-all user-card">
+          <div class="relative flex-shrink-0">
+            <div class="h-12 w-12 rounded-full bg-cover bg-center border-2 border-primary/10" 
+                 style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCz-2QW4JbnoKTyDEOWQjZjuWqLe4izTK9WY6To_f33uzE5qF4X0MLXxvPSck_tPiBZSHBqIXZ8EfEn_pxIASoyUBeUGdbGhwi-DdTOkcMLgLMS1cItFeIZHFpejbdS3eGPe_uqkppQUBZ-FL1ZtsA9aJbPNuEgui6Dvx0vbdMYy2jwC32NgrPU1m1_pDUFaDpSLmXBJ6P_kqZhvHiAnvcijyOqrp7iMuKGXoHxJ0WLwmio3ZcMOhgs5laNkM4GsaXp3mDAXcxxvFI3')"></div>
+          </div>
+          <div class="flex-1 flex flex-col min-w-0">
+            <h3 class="font-bold text-sm truncate">خالد بن وليد</h3>
+            <p class="text-[10px] text-slate-500 dark:text-slate-400 truncate">@khaled_w</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="h-9 px-3 flex items-center justify-center gap-1.5 text-primary bg-primary/10 dark:bg-primary/20 rounded-full hover:bg-primary/30 transition-colors">
+              <span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+              <span class="text-[11px] font-bold">مراسلة</span>
+            </button>
+            <button class="px-4 py-2 bg-primary text-white text-[11px] font-bold rounded-full hover:bg-primary/90 transition-colors min-w-[80px]">
+              رد المتابعة
+            </button>
+          </div>
+        </div>
+        
+      </div>
+      
+      <!-- محتوى أتابعهم (تاب 2) -->
+      <div id="following-content" class="tab-content hidden">
+        
+        <!-- مستخدم 1 -->
+        <div class="flex items-center gap-4 py-4 border-b border-slate-50 dark:border-slate-800/50 justify-between user-card">
+          <div class="flex items-center gap-3 overflow-hidden">
+            <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-12 w-12 border-2 border-primary/10 shrink-0" 
+                 style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD9RZLycxlF1vlG40qGZPi37Ni5skqhO3mUgbyq-iGtGjX6_ui2jUhiF4QNU0QTf80ln8kuDEawcI9EbIPdjL60djyVHE_TFsRtFNAFvTNH8k11cBA4R5fl_iSz1ocvyrJRGVxgLvdPtM7z7mPBqHRak2xNskj9LtrSEUGq1aMBgCP_9UNRFcWRa5ouhv9v_yBGLG8fDdCfV8G05meM9tCjYDErc0nVlLxi2EPS_hHhbv0ubgC73bkPk5havT4TD3i6MGgLbkmM0gh5")'></div>
+            <div class="flex flex-col justify-center overflow-hidden">
+              <p class="text-slate-900 dark:text-slate-100 text-[15px] font-bold leading-tight truncate">أحمد محمد</p>
+              <p class="text-slate-500 dark:text-slate-400 text-xs font-normal truncate">@ahmed_m</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button class="flex items-center gap-1.5 px-3 h-9 rounded-lg bg-primary/10 text-primary hover:bg-primary hover:text-white transition-colors">
+              <span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+              <span class="text-xs font-bold">مراسلة</span>
+            </button>
+            <button class="flex items-center justify-center rounded-lg h-9 w-9 bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-red-500 transition-colors" title="إلغاء المتابعة">
+              <span class="material-symbols-outlined text-[18px]">person_remove</span>
+            </button>
+          </div>
+        </div>
+        
+        <!-- مستخدم 2 -->
+        <div class="flex items-center gap-4 py-4 border-b border-slate-50 dark:border-slate-800/50 justify-between user-card">
+          <div class="flex items-center gap-3 overflow-hidden">
+            <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-12 w-12 border-2 border-primary/10 shrink-0" 
+                 style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAhlpGVgwNNSpUUsw4XiYbui0gEYMsF5sOTYXI-1ZFF6a2BWMA5I_uPSBF3JHJaBjGFT1ffrt1-Zic_FAsRxqjrMKzsAxK_ltqW0N12gYJ6uXbGzb-SuoMyOq9bs8N7sPhQMVMh5WMhA--F90E9aqpJ01CJA5GVefA3Me63AjRdNE4iiTI5SvNZegt3LW7uJjAa9a2m3OMssL7666_lxyGirwZZRVW2ZqcbKOYQHylAcZYJoeK5CSKKbbkrhzZ6t2zIH-C4qlxd88Vk")'></div>
+            <div class="flex flex-col justify-center overflow-hidden">
+              <p class="text-slate-900 dark:text-slate-100 text-[15px] font-bold leading-tight truncate">سارة علي</p>
+              <p class="text-slate-500 dark:text-slate-400 text-xs font-normal truncate">@sara_a</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button class="flex items-center gap-1.5 px-3 h-9 rounded-lg bg-primary/10 text-primary hover:bg-primary hover:text-white transition-colors">
+              <span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+              <span class="text-xs font-bold">مراسلة</span>
+            </button>
+            <button class="flex items-center justify-center rounded-lg h-9 w-9 bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-red-500 transition-colors" title="إلغاء المتابعة">
+              <span class="material-symbols-outlined text-[18px]">person_remove</span>
+            </button>
+          </div>
+        </div>
+        
+        <!-- مستخدم 3 -->
+        <div class="flex items-center gap-4 py-4 border-b border-slate-50 dark:border-slate-800/50 justify-between user-card">
+          <div class="flex items-center gap-3 overflow-hidden">
+            <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-12 w-12 border-2 border-primary/10 shrink-0" 
+                 style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBqBzBJLELyxu2ioUBvpEcfgxdae8svvlzJ0RvRDiFxag_hy0ApNQHS6dXGSB5hzWvN_9NNbuMG0eQ2PMmN-xMQ3bPLLe-v573VPfWIJbMSn4rZ4XsFwGFqIE-VsSLnfQUHVHFAWaj0v6-6RVB-encDfskqPqoemHg-xsNEpa4GB3sP4aICvYB0a92XZnOrmcBY1qODPXzPo-Psd61DJZnHdtpcnC2rtlQRcbHL-US9Uuo5vVRXqa1Bz-3n98z09P51iG4_R4yf_lqX")'></div>
+            <div class="flex flex-col justify-center overflow-hidden">
+              <p class="text-slate-900 dark:text-slate-100 text-[15px] font-bold leading-tight truncate">ياسين عمر</p>
+              <p class="text-slate-500 dark:text-slate-400 text-xs font-normal truncate">@yassin_o</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button class="flex items-center gap-1.5 px-3 h-9 rounded-lg bg-primary/10 text-primary hover:bg-primary hover:text-white transition-colors">
+              <span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+              <span class="text-xs font-bold">مراسلة</span>
+            </button>
+            <button class="flex items-center justify-center rounded-lg h-9 w-9 bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-red-500 transition-colors" title="إلغاء المتابعة">
+              <span class="material-symbols-outlined text-[18px]">person_remove</span>
+            </button>
+          </div>
+        </div>
+        
+        <!-- مستخدم 4 -->
+        <div class="flex items-center gap-4 py-4 border-b border-slate-50 dark:border-slate-800/50 justify-between user-card">
+          <div class="flex items-center gap-3 overflow-hidden">
+            <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-12 w-12 border-2 border-primary/10 shrink-0" 
+                 style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBwyTQ037swWGzAnUZJLReR_goVsY38OKI7o9FjegdR79luoXKLnDecAd-VqlMK-AvX5v6i5QEZeZZnhrxL3xTAg-lmTgorVVojIAr3emM1tBEEUgkmJ20NK0FmeoJi451riDkJ2JSArl_7I81-6tgOicOeek2-Ljt-2BP6yzeajZG4TzsJADeMfz-W-J-YQ87XGGguvb1kqbKGJK2tp7yi2RiFGkRlCd5HWRSEe7kzDzJHUkW9Pbn1PMiqDmEuv1E58VH6GdC84Qbd")'></div>
+            <div class="flex flex-col justify-center overflow-hidden">
+              <p class="text-slate-900 dark:text-slate-100 text-[15px] font-bold leading-tight truncate">ليلى إبراهيم</p>
+              <p class="text-slate-500 dark:text-slate-400 text-xs font-normal truncate">@layla_i</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button class="flex items-center gap-1.5 px-3 h-9 rounded-lg bg-primary/10 text-primary hover:bg-primary hover:text-white transition-colors">
+              <span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+              <span class="text-xs font-bold">مراسلة</span>
+            </button>
+            <button class="flex items-center justify-center rounded-lg h-9 w-9 bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-red-500 transition-colors" title="إلغاء المتابعة">
+              <span class="material-symbols-outlined text-[18px]">person_remove</span>
+            </button>
+          </div>
+        </div>
+        
+        <!-- مستخدم 5 -->
+        <div class="flex items-center gap-4 py-4 border-b border-slate-50 dark:border-slate-800/50 justify-between user-card">
+          <div class="flex items-center gap-3 overflow-hidden">
+            <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-12 w-12 border-2 border-primary/10 shrink-0" 
+                 style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD-6itzu8dpgoRLjwRcB-I6wMoDM90BlAUsDlr6IYhZM2e0ifhd6-gAd8gi0ItYSxMiZbjxvLa0q8iYd2EsqGIxyaIBpbJgUs7Aq0-jKT6aIdoA5wnKvpLWCTszphFpNTKoKvojADlKq49VxVlmAZN2GTMV8cyiSBsqUdLgEmunsPgc13i1XPBQgG8RooYuG7pUchd_OiuESFveDhqqDSnK2BEZKYCoLq04iz0pkRZvxDnvWf4tAy_9D9TusEKKtAbVWFZd80t3HGY_")'></div>
+            <div class="flex flex-col justify-center overflow-hidden">
+              <p class="text-slate-900 dark:text-slate-100 text-[15px] font-bold leading-tight truncate">محمود خالد</p>
+              <p class="text-slate-500 dark:text-slate-400 text-xs font-normal truncate">@mahmoud_k</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button class="flex items-center gap-1.5 px-3 h-9 rounded-lg bg-primary/10 text-primary hover:bg-primary hover:text-white transition-colors">
+              <span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+              <span class="text-xs font-bold">مراسلة</span>
+            </button>
+            <button class="flex items-center justify-center rounded-lg h-9 w-9 bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-red-500 transition-colors" title="إلغاء المتابعة">
+              <span class="material-symbols-outlined text-[18px]">person_remove</span>
+            </button>
+          </div>
+        </div>
+        
+      </div>
+      
+    </main>
+
+    <!-- شريط التنقل السفلي -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white/95 dark:bg-background-dark/95 backdrop-blur-xl border-t border-primary/10 px-2 pb-8 pt-3 flex justify-between items-center z-20">
+      <a class="flex flex-col items-center gap-1 flex-1 text-slate-400 dark:text-slate-500 group" href="dashboard.html">
+        <span class="material-symbols-outlined group-hover:text-primary transition-colors">home</span>
+        <span class="text-[10px] font-medium">الرئيسية</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 flex-1 text-slate-400 dark:text-slate-500 group" href="location_on.html">
+        <span class="material-symbols-outlined group-hover:text-primary transition-colors">location_on</span>
+        <span class="text-[10px] font-medium">المواقع</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 flex-1 text-primary" href="group.html">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+        <span class="text-[10px] font-bold">الأصدقاء</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 flex-1 text-slate-400 dark:text-slate-500 group" href="forum.html">
+        <span class="material-symbols-outlined group-hover:text-primary transition-colors">forum</span>
+        <span class="text-[10px] font-medium">غرف الدردشة</span>
+      </a>
+      <a class="flex flex-col items-center gap-1 flex-1 text-slate-400 dark:text-slate-500 group" href="settings.html">
+        <span class="material-symbols-outlined group-hover:text-primary transition-colors">settings</span>
+        <span class="text-[10px] font-medium">الإعدادات</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- سكربت التبديل بين التبويبات -->
+  <script>
+    function switchTab(tabName) {
+      // تحديث أزرار التبويب
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active', 'bg-white', 'dark:bg-primary', 'text-primary', 'dark:text-white');
+        btn.classList.add('text-slate-500', 'dark:text-slate-400');
+      });
+      
+      const activeBtn = document.querySelector(`[data-tab="${tabName}"]`);
+      activeBtn.classList.add('active', 'bg-white', 'dark:bg-primary', 'text-primary', 'dark:text-white');
+      activeBtn.classList.remove('text-slate-500', 'dark:text-slate-400');
+      
+      // تحديث محتوى التبويب
+      document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.add('hidden');
+      });
+      document.getElementById(`${tabName}-content`).classList.remove('hidden');
+      
+      // تحديث نص البحث حسب التبويب
+      const searchInput = document.getElementById('search-input');
+      if (tabName === 'followers') {
+        searchInput.placeholder = 'البحث عن متابعين...';
+      } else {
+        searchInput.placeholder = 'بحث في الذين أتابعهم...';
+      }
+    }
+    
+    // تفعيل البحث
+    document.getElementById('search-input')?.addEventListener('input', function(e) {
+      const query = e.target.value.toLowerCase();
+      const activeTab = document.querySelector('.tab-content:not(.hidden)');
+      
+      activeTab?.querySelectorAll('.user-card').forEach(card => {
+        const name = card.querySelector('h3, .font-bold')?.textContent.toLowerCase() || '';
+        const handle = card.querySelector('p.text-xs, .truncate')?.textContent.toLowerCase() || '';
+        
+        if (name.includes(query) || handle.includes(query)) {
+          card.style.display = card.classList.contains('flex') ? 'flex' : 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+    
+    // تهيئة الصفحة
+    document.addEventListener('DOMContentLoaded', function() {
+      // التأكد من ظهور التبويب الافتراضي
+      switchTab('followers');
+    });
+
+     document.addEventListener('DOMContentLoaded', function() {
+    const htmlElement = document.documentElement;
+    
+    const savedTheme = localStorage.getItem('theme');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    
+    if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+      htmlElement.classList.add('dark');
+    } else {
+      htmlElement.classList.remove('dark');
+    }
+  });
+  </script>
+</body>
+</html>
